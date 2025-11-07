@@ -2,10 +2,6 @@ require 'Strobogrammatic'
 require 'test/unit'
 
 class TestStrobogrammatic < Test::Unit::TestCase
-  def assert_false(condition)
-    assert_equal(false, condition)
-  end
-
   def test_that_nil_cannot_be_strobogrammatic
     assert_false(Strobogrammatic.strobogrammatic_pair?(nil, nil))
     assert_false(Strobogrammatic.strobogrammatic_pair?('2', nil))
@@ -25,8 +21,8 @@ class TestStrobogrammatic < Test::Unit::TestCase
   end
 
   def test_strobogrammatic_numbers
-    assert(1961.strobogrammatic?)
-    assert(69.strobogrammatic?)
-    assert(1_908_061.strobogrammatic?)
+    assert_true(1961.strobogrammatic?)
+    assert_true(69.strobogrammatic?)
+    assert_true(1_908_061.strobogrammatic?)
   end
 end
